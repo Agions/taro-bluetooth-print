@@ -151,9 +151,9 @@ export default defineConfig({
       },
       mangle: {
         toplevel: true,
-        keep_classnames: false,
+        // Preserve class names so error types & adapter diagnostics stay readable in PC DevTools / Node.js
+        keep_classnames: true,
         keep_fnames: false,
-        // 更激进的混淆选项
         reserved: [],
       },
       format: {

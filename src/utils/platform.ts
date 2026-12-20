@@ -100,11 +100,153 @@ export function getPlatformGlobal(): unknown {
 /**
  * Checks if the current platform is supported
  *
- * @returns True if the platform is supported, false otherwise
+ * @returns True if the platform is supported (mini-programs and Web), false otherwise
  */
 export function isPlatformSupported(): boolean {
   const platform = detectPlatform();
-  return platform !== PlatformType.UNKNOWN && platform !== PlatformType.WEB;
+  return platform !== PlatformType.UNKNOWN;
+}
+
+/**
+ * Capability probe result for a specific transport or runtime feature
+ */
+export interface CapabilityStatus {
+  /** Whether the capability is available in the current runtime */
+  supported: boolean;
+  /** Human-readable reason when unsupported (for UX guidance) */
+  reason?: string;
+}
+
+/**
+ * Runtime transport capabilities snapshot for dual-end (Mini Program + PC) adaptation
+ */
+export interface PlatformCapabilities {
+  /** Detected platform type */
+  platform: PlatformType;
+  /** Whether running inside a secure browser context (HTTPS or localhost) */
+  secureContext: boolean;
+  /** Mini-program BLE (WeChat / Alipay / Baidu / ByteDance / QQ) */
+  miniProgramBle: CapabilityStatus;
+  /** Web Bluetooth API (Chrome / Edge / Opera / Electron renderer) */
+  webBluetooth: CapabilityStatus;
+  /** Web Serial API (PC browsers for USB-serial / Bluetooth SPP printers) */
+  webSerial: CapabilityStatus;
+  /** WebUSB API (PC browsers for driverless USB thermal printers) */
+  webUsb: CapabilityStatus;
+  /** WebSocket client (for connecting to a local Node.js print agent) */
+  webSocket: CapabilityStatus;
+  /** Electron renderer/main runtime detected */
+  electron: boolean;
+  /** Tauri runtime detected */
+  tauri: boolean;
+  /** Node.js runtime detected */
+  node: boolean;
+}
+
+function getNavigatorLike(): Record<string, unknown> | undefined {
+  const g = globalThis as Record<string, unknown>;
+  const win = g.window as Record<string, unknown> | undefined;
+  const nav = (win?.navigator ?? g.navigator) as Record<string, unknown> | undefined;
+  return nav && typeof nav === 'object' ? nav : undefined;
+}
+
+function isSecureContextLike(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  if (typeof g.isSecureContext === 'boolean') {
+    return g.isSecureContext;
+  }
+  const win = g.window as Record<string, unknown> | undefined;
+  if (win && typeof win.isSecureContext === 'boolean') {
+    return win.isSecureContext;
+  }
+  return true;
+}
+
+function isElectronRuntime(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  const proc = g.process as { versions?: Record<string, unknown> } | undefined;
+  if (proc?.versions?.electron) {
+    return true;
+  }
+  const nav = getNavigatorLike();
+  return typeof nav?.userAgent === 'string' && nav.userAgent.includes('Electron');
+}
+
+function isTauriRuntime(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  return typeof g.__TAURI__ === 'object' && g.__TAURI__ !== null;
+}
+
+function isNodeRuntime(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  const proc = g.process as { versions?: Record<string, unknown> } | undefined;
+  return typeof proc?.versions?.node === 'string';
+}
+
+/**
+ * Detects available runtime and transport capabilities for Mini Program and PC environments.
+ * Safe to call in any runtime (never throws or accesses missing globals directly).
+ */
+export function detectCapabilities(): PlatformCapabilities {
+  const platform = detectPlatform();
+  const isMiniProgram =
+    platform === PlatformType.WECHAT ||
+    platform === PlatformType.ALIPAY ||
+    platform === PlatformType.BAIDU ||
+    platform === PlatformType.BYTEDANCE ||
+    platform === PlatformType.QQ;
+
+  const nav = getNavigatorLike();
+  const secureContext = isSecureContextLike();
+  const electron = isElectronRuntime();
+  const tauri = isTauriRuntime();
+  const node = isNodeRuntime();
+
+  const bt = nav?.bluetooth as { requestDevice?: unknown } | undefined;
+  const webBluetoothSupported = typeof bt?.requestDevice === 'function';
+  const serial = nav?.serial as { requestPort?: unknown } | undefined;
+  const webSerialSupported = typeof serial?.requestPort === 'function';
+  const usb = nav?.usb as { requestDevice?: unknown } | undefined;
+  const webUsbSupported = typeof usb?.requestDevice === 'function';
+  const hasWebSocket = typeof (globalThis as Record<string, unknown>).WebSocket === 'function';
+
+  return {
+    platform,
+    secureContext,
+    miniProgramBle: isMiniProgram
+      ? { supported: true }
+      : { supported: false, reason: '当前运行环境不是小程序' },
+    webBluetooth: webBluetoothSupported
+      ? { supported: true }
+      : {
+          supported: false,
+          reason: secureContext
+            ? '当前浏览器不支持 Web Bluetooth API（请使用 Chrome/Edge/Opera）'
+            : 'Web Bluetooth 需要 HTTPS 或 localhost 安全上下文',
+        },
+    webSerial: webSerialSupported
+      ? { supported: true }
+      : {
+          supported: false,
+          reason: secureContext
+            ? '当前浏览器不支持 Web Serial API（请使用 Chrome/Edge）'
+            : 'Web Serial 需要 HTTPS 或 localhost 安全上下文',
+        },
+    webUsb: webUsbSupported
+      ? { supported: true }
+      : {
+          supported: false,
+          reason: secureContext
+            ? '当前浏览器不支持 WebUSB API（请使用 Chrome/Edge）'
+            : 'WebUSB 需要 HTTPS 或 localhost 安全上下文',
+        },
+    webSocket: hasWebSocket
+      ? { supported: true }
+      : { supported: false, reason: '当前运行环境缺少 WebSocket 支持' },
+    electron,
+    tauri,
+    node,
+  };
 }
 
 /**

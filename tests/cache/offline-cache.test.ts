@@ -1,21 +1,10 @@
 import { vi, describe, test, expect, beforeEach, afterEach } from 'vitest';
 
-// Mock Taro before any imports
-vi.mock('@tarojs/taro', () => ({
-  default: {
-    getStorageSync: vi.fn(),
-    setStorageSync: vi.fn(),
-    removeStorageSync: vi.fn(),
-  },
-}));
-
-// Import after mocking
-import Taro from '@tarojs/taro';
-
-const mockTaro = Taro as unknown as {
-  getStorageSync: ReturnType<typeof vi.fn>;
-  setStorageSync: ReturnType<typeof vi.fn>;
-  removeStorageSync: ReturnType<typeof vi.fn>;
+const mockTaro = {
+  getStorageSync: vi.fn(),
+  setStorageSync: vi.fn(),
+  removeStorageSync: vi.fn(),
+  clearStorageSync: vi.fn(),
 };
 
 describe('OfflineCache', () => {
@@ -26,10 +15,11 @@ describe('OfflineCache', () => {
     vi.resetModules();
     vi.clearAllMocks();
 
-    // Default mock implementations
+    // Default mock implementations (simulate Taro mini-program runtime)
     mockTaro.getStorageSync.mockReturnValue([]);
     mockTaro.setStorageSync.mockReturnValue(undefined);
     mockTaro.removeStorageSync.mockReturnValue(undefined);
+    (globalThis as Record<string, unknown>).Taro = mockTaro;
 
     const module = await import('@/cache/OfflineCache');
     OfflineCache = module.OfflineCache;
@@ -37,6 +27,7 @@ describe('OfflineCache', () => {
   });
 
   afterEach(() => {
+    delete (globalThis as Record<string, unknown>).Taro;
     vi.resetAllMocks();
   });
 

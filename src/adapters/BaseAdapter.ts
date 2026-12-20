@@ -51,11 +51,15 @@ class MiniProgramWriteStrategy extends ChunkWriteStrategy {
     const timeoutMs = this.computeTimeoutMs(chunk.length);
 
     try {
+      const value =
+        chunk.byteOffset === 0 && chunk.byteLength === chunk.buffer.byteLength
+          ? chunk.buffer
+          : chunk.buffer.slice(chunk.byteOffset, chunk.byteOffset + chunk.byteLength);
       const writePromise = this.api.writeBLECharacteristicValue({
         deviceId: context.deviceId,
         serviceId: context.serviceId,
         characteristicId: context.characteristicId,
-        value: chunk.buffer,
+        value,
       });
 
       let writeTimeoutId: ReturnType<typeof setTimeout> | undefined;

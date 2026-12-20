@@ -373,7 +373,27 @@ export class WebBluetoothAdapter extends BaseAdapter {
             throw new BluetoothPrintError(ErrorCode.DEVICE_DISCONNECTED, 'Device disconnected');
           }
 
-          await deviceInfo.characteristic.writeValueWithoutResponse(chunk.buffer);
+          const payload =
+            chunk.byteOffset === 0 && chunk.byteLength === chunk.buffer.byteLength
+              ? chunk.buffer
+              : chunk.buffer.slice(chunk.byteOffset, chunk.byteOffset + chunk.byteLength);
+
+          const char = deviceInfo.characteristic as BluetoothRemoteGATTCharacteristic & {
+            writeValueWithResponse?: (value: BufferSource) => Promise<void>;
+            writeValue?: (value: BufferSource) => Promise<void>;
+          };
+
+          if (char.properties?.writeWithoutResponse && typeof char.writeValueWithoutResponse === 'function') {
+            await char.writeValueWithoutResponse(payload);
+          } else if (typeof char.writeValueWithResponse === 'function') {
+            await char.writeValueWithResponse(payload);
+          } else if (typeof char.writeValue === 'function') {
+            await char.writeValue(payload);
+          } else {
+            await deviceInfo.characteristic.writeValueWithoutResponse(payload);
+          }
+
+          options?.onProgress?.(Math.min(i + chunk.length, data.length), data.length);
           this.logger.debug(`Chunk ${chunkNum}/${totalChunks} written successfully`);
           break;
         } catch (error) {

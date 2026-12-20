@@ -21,9 +21,34 @@ export { ByteDanceAdapter } from './adapters/ByteDanceAdapter';
 export { QQAdapter } from './adapters/QQAdapter';
 export { ReactNativeAdapter } from './adapters/ReactNativeAdapter';
 export { WebBluetoothAdapter } from './adapters/WebBluetoothAdapter';
+export { WebSerialAdapter } from './adapters/WebSerialAdapter';
+export { WebUSBAdapter } from './adapters/WebUSBAdapter';
+export { LocalAgentAdapter } from './adapters/LocalAgentAdapter';
+export { DesktopTcpAdapter } from './adapters/DesktopTcpAdapter';
 export { AdapterFactory } from './adapters/AdapterFactory';
+export type { AdapterRegistryEntry } from './adapters/AdapterFactory';
 export { BaseAdapter } from './adapters/BaseAdapter';
 export type { WebBluetoothRequestOptions } from './adapters/WebBluetoothAdapter';
+export type {
+  SerialPortLike,
+  WebSerialRequestOptions,
+  WebSerialAdapterOptions,
+} from './adapters/WebSerialAdapter';
+export type {
+  USBDeviceLike,
+  WebUSBRequestOptions,
+  WebUSBAdapterOptions,
+} from './adapters/WebUSBAdapter';
+export type {
+  WebSocketLike,
+  LocalAgentPrinterInfo,
+  LocalAgentAdapterOptions,
+} from './adapters/LocalAgentAdapter';
+export type {
+  TcpSocketLike,
+  TcpSocketFactory,
+  DesktopTcpAdapterOptions,
+} from './adapters/DesktopTcpAdapter';
 
 // Services - 服务层
 export * from './services';
@@ -103,7 +128,13 @@ export type { EncodingConfig } from './encoding/EncodingService';
 export { Logger, LogLevel } from './utils/logger';
 export { Encoding } from './utils/encoding';
 export { ImageProcessing } from './utils/image';
-export { PlatformType, detectPlatform, isPlatformSupported } from './utils/platform';
+export {
+  PlatformType,
+  detectPlatform,
+  isPlatformSupported,
+  detectCapabilities,
+} from './utils/platform';
+export type { CapabilityStatus, PlatformCapabilities } from './utils/platform';
 export { crc32 } from './utils/checksum';
 export {
   truncateString,
@@ -115,7 +146,7 @@ export {
 export type { TruncateOptions } from './utils/outputLimiter';
 
 // Error handling - 错误处理
-export { BluetoothPrintError, ErrorCode } from './errors/BaseError';
+export { BluetoothPrintError, ErrorCode, getRecoveryHint } from './errors/BaseError';
 export { ConnectionError, ConnectionErrorCode } from './errors/ConnectionError';
 export { PrintJobError, PrintJobErrorCode } from './errors/PrintJobError';
 export { CommandBuildError, CommandBuildErrorCode } from './errors/CommandBuildError';

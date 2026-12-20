@@ -12,6 +12,7 @@ import {
   isPlatformSupported,
   getPlatformName,
   getPlatformGlobal,
+  detectCapabilities,
 } from '@/utils/platform';
 
 // Mini-program globals that platform.ts probes via `typeof <name>`. We
@@ -98,8 +99,43 @@ describe('Platform Detection', () => {
       expect(detectPlatform()).toBe(PlatformType.WEB);
       expect(getPlatformName()).toBe('Web平台');
       expect(getPlatformGlobal()).toBe((globalThis as any).window);
-      // WEB is not a "supported" mini-program platform.
-      expect(isPlatformSupported()).toBe(false);
+      // WEB is supported via WebBluetoothAdapter / Web APIs.
+      expect(isPlatformSupported()).toBe(true);
+    });
+  });
+
+  describe('detectCapabilities', () => {
+    it('reports miniProgramBle supported in WeChat environment', () => {
+      (globalThis as any).wx = { request: () => {} };
+      const caps = detectCapabilities();
+      expect(caps.platform).toBe(PlatformType.WECHAT);
+      expect(caps.miniProgramBle.supported).toBe(true);
+    });
+
+    it('reports PC Web APIs supported when present on navigator', () => {
+      (globalThis as any).window = {
+        navigator: {
+          userAgent: 'Mozilla/5.0 Electron/28.0.0',
+          bluetooth: { requestDevice: () => {} },
+          serial: { requestPort: () => {} },
+          usb: { requestDevice: () => {} },
+        },
+      };
+      const caps = detectCapabilities();
+      expect(caps.platform).toBe(PlatformType.WEB);
+      expect(caps.webBluetooth.supported).toBe(true);
+      expect(caps.webSerial.supported).toBe(true);
+      expect(caps.webUsb.supported).toBe(true);
+      expect(caps.electron).toBe(true);
+    });
+
+    it('provides actionable reason when PC Web APIs are unavailable', () => {
+      (globalThis as any).window = { navigator: { userAgent: 'Safari' } };
+      const caps = detectCapabilities();
+      expect(caps.webBluetooth.supported).toBe(false);
+      expect(caps.webBluetooth.reason).toBeTruthy();
+      expect(caps.webSerial.supported).toBe(false);
+      expect(caps.webUsb.supported).toBe(false);
     });
   });
 

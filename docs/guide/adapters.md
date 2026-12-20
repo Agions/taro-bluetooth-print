@@ -502,6 +502,48 @@ const printer = new BluetoothPrinter(new CustomAdapter());
 
 ---
 
+## PC 端多通道适配（与 Taro 小程序共存）
+
+除原有的 Taro / 各平台小程序适配器外，库现已内置面向 PC 浏览器、Electron/Tauri 桌面端及本地打印代理的适配器，且 **100% 保留原有 Taro 小程序支持**（零静态 `@tarojs/taro` 强耦合，零新增外部依赖）。
+
+| 适配器 | 注册名 | 适用场景 |
+| :--- | :--- | :--- |
+| `WebBluetoothAdapter` | `web-bluetooth` | Chrome / Edge / Opera / Electron 蓝牙打印（自动降级 `writeValueWithResponse`） |
+| `WebSerialAdapter` | `web-serial` | PC 浏览器 USB 转串口 / 蓝牙 SPP 虚拟串口（默认 `512B` 分片） |
+| `WebUSBAdapter` | `web-usb` | 免驱 USB 热敏打印机（优先选择 Printer Class `0x07` OUT 端点，默认 `4KB` 分片） |
+| `LocalAgentAdapter` | `local-agent` | WebSocket 桥接本地 Node.js 打印代理 / 系统驱动（兼容 Safari / Firefox） |
+| `DesktopTcpAdapter` | `desktop-tcp` | Electron / Tauri / Node.js 直连局域网 TCP `9100`（通过 `socketFactory` 或 `globalThis.__PRINTER_TCP_BRIDGE__` 注入） |
+
+### 能力探测与错误提示
+
+```ts
+import { detectCapabilities, AdapterFactory, BluetoothPrintError } from 'taro-bluetooth-print';
+
+const caps = detectCapabilities();
+if (!caps.webBluetooth.supported) {
+  console.log(caps.webBluetooth.reason); // 可直接展示给用户的引导文案
+}
+
+// 通过注册名创建适配器
+const adapter = AdapterFactory.createByName('web-serial');
+
+// 注册自定义适配器
+AdapterFactory.register('my-custom', () => new CustomAdapter(), () => true);
+
+// 异常自带可操作恢复建议 recoveryHint
+try {
+  // ...
+} catch (err) {
+  if (err instanceof BluetoothPrintError) {
+    console.warn(err.message, err.recoveryHint);
+  }
+}
+```
+
+完整 PC 端交互示例见 `examples/web-pc/`。
+
+---
+
 ## 常见问题
 
 ### Q: 应该使用哪个适配器？

@@ -21,10 +21,10 @@
  * ```
  */
 
-import Taro from '@tarojs/taro';
 import { Logger } from '@/utils/logger';
 import { normalizeError, emitAndThrow } from '@/utils/normalizeError';
 import { EventEmitter } from '@/core/EventEmitter';
+import { createUniversalStorage, type IStorageAdapter } from '@/storage';
 
 /**
  * Cached job
@@ -178,6 +178,7 @@ export class OfflineCache extends EventEmitter<OfflineCacheEvents> implements IO
   protected readonly logger = Logger.scope('OfflineCache');
   private readonly config: CacheConfig;
   private readonly JOBS_KEY: string;
+  private readonly storage: IStorageAdapter;
   private syncExecutor: SyncExecutor | null = null;
   private isSyncing = false;
 
@@ -192,11 +193,15 @@ export class OfflineCache extends EventEmitter<OfflineCacheEvents> implements IO
 
   /**
    * Creates a new OfflineCache instance
+   * @param config - Optional cache configuration
+   * @param storage - Optional storage adapter (defaults to auto-detected universal storage:
+   *   Taro storage in mini-programs, localStorage in browsers/Electron, memory fallback in Node.js)
    */
-  constructor(config?: Partial<CacheConfig>) {
+  constructor(config?: Partial<CacheConfig>, storage?: IStorageAdapter) {
     super();
     this.config = { ...DEFAULT_CONFIG, ...config };
     this.JOBS_KEY = `${this.config.storagePrefix}jobs`;
+    this.storage = storage ?? createUniversalStorage('');
   }
 
   /**
@@ -420,7 +425,7 @@ export class OfflineCache extends EventEmitter<OfflineCacheEvents> implements IO
   clear(): void {
     try {
       this.jobCache = null;
-      Taro.removeStorageSync(this.JOBS_KEY);
+      this.storage.removeItem(this.JOBS_KEY);
       this.logger.info('Cache cleared');
     } catch (error) {
       this.logger.error('Error clearing cache:', error);
@@ -440,7 +445,13 @@ export class OfflineCache extends EventEmitter<OfflineCacheEvents> implements IO
     }
 
     try {
-      const stored: unknown = Taro.getStorageSync(this.JOBS_KEY);
+      const raw = this.storage.getItem(this.JOBS_KEY);
+      if (!raw) {
+        this.jobCache = [];
+        return this.jobCache;
+      }
+
+      const stored: unknown = JSON.parse(raw);
       if (!stored || !Array.isArray(stored)) {
         this.jobCache = [];
         return this.jobCache;
@@ -464,7 +475,7 @@ export class OfflineCache extends EventEmitter<OfflineCacheEvents> implements IO
     try {
       this.jobCache = jobs;
       const stored: StoredJob[] = jobs.map(job => this.serializeJob(job));
-      Taro.setStorageSync(this.JOBS_KEY, stored);
+      this.storage.setItem(this.JOBS_KEY, JSON.stringify(stored));
     } catch (error) {
       this.logger.error('Error saving jobs:', error);
       throw error;
