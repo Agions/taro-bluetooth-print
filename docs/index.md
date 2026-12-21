@@ -21,9 +21,9 @@ hero:
 
 features:
   - icon: 🌐
-    title: 七大平台适配
+    title: 小程序 + PC 双端适配
     details: |
-      微信 / 支付宝 / 百度 / 字节跳动 / QQ 小程序、H5 WebBluetooth、React Native、鸿蒙 HarmonyOS——一套代码自动 dispatch 到正确适配层。
+      完整保留微信 / 支付宝 / 百度 / 字节跳动 / QQ 小程序与 React Native 支持；同时覆盖 PC 浏览器（Web Bluetooth / Serial / USB）、本地代理（WebSocket）与 Electron/Tauri 局域网 TCP 9100。
   - icon: 🖨️
     title: 八大协议驱动
     details: |

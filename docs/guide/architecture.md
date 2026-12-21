@@ -52,16 +52,22 @@ flowchart TB
     end
 
     %% Adapters
-    subgraph AdapterLayer["📡 Adapter 层 (Adapters)"]
+    subgraph AdapterLayer["📡 Adapter 层 (Adapters · 双端传输)"]
         direction TB
         TaroA["Taro/Alipay/Baidu/<br/>ByteDance/QQ Adapter"]
-        WBA["WebBluetoothAdapter"]
         RNA["ReactNativeAdapter"]
+        PC["WebBluetooth / WebSerial / WebUSB<br/>LocalAgent (WS) / DesktopTcp (9100)"]
+    end
+
+    %% Storage & Capabilities
+    subgraph InfraLayer["🧰 基础设施层 (Storage & Platform)"]
+        ST["IStorageAdapter<br/>(Taro / localStorage / Memory)"]
+        CAP["detectCapabilities()<br/>AdapterFactory Registry"]
     end
 
     %% Errors
     subgraph ErrorLayer["🛡️ Error 层 (Errors)"]
-        BPE["BluetoothPrintError<br/>+ ConnectionError<br/>+ PrintJobError<br/>+ CommandBuildError"]
+        BPE["BluetoothPrintError + recoveryHint<br/>+ ConnectionError<br/>+ PrintJobError<br/>+ CommandBuildError"]
     end
 
     %% Edges
@@ -69,6 +75,9 @@ flowchart TB
     BP --> ServiceLayer
     ServiceLayer --> DriverLayer
     ServiceLayer --> AdapterLayer
+    ServiceLayer --> ST
+    PF --> CAP
+    CAP --> AdapterLayer
     BP -.throws.-> ErrorLayer
     ServiceLayer -.throws.-> ErrorLayer
 ```
@@ -81,8 +90,9 @@ flowchart TB
 | **Core** | `BluetoothPrinter` | 单一对外 façade · 状态聚合 · 链式 API |
 | **Services** | 13 个 Manager | 连接 / 任务 / 队列 / 缓存 / 重试 / 调度 / 历史 / 插件 等 |
 | **Drivers** | `IPrinterDriver` | 9 种打印机协议字节序生成 |
-| **Adapters** | `IPrinterAdapter` | 7 种平台 BLE API 适配 |
-| **Errors** | `BluetoothPrintError` 体系 | 类型化错误层次 + `ErrorCode` enum |
+| **Adapters** | `IPrinterAdapter` + `AdapterFactory` | 小程序（微信/支付宝/百度/字节/QQ）、React Native 与 PC 多通道（BLE/Serial/USB/WS 代理/TCP 9100），支持运行时注册 |
+| **Storage / Platform** | `IStorageAdapter` + `detectCapabilities()` | 自动适配 Taro / `localStorage` / 内存存储；安全探测浏览器与桌面端能力，零静态强耦合 |
+| **Errors** | `BluetoothPrintError` 体系 | 类型化错误层次 + `ErrorCode` enum + `recoveryHint` 可操作排查建议 |
 
 ## 2. 核心数据流
 

@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress';
 export default defineConfig({
   title: 'taro-bluetooth-print',
   base: '/taro-bluetooth-print/',
-  description: '轻量级、高性能的热敏/标签蓝牙打印库，支持微信小程序、H5、鸿蒙系统等多种平台',
+  description: '轻量级、高性能的跨端热敏/标签打印库，同时支持 Taro 多端小程序、PC 浏览器（BLE/Serial/USB/WS 代理）与 Electron/Tauri 桌面端',
   lang: 'zh-CN',
   lastUpdated: true,
   cleanUrls: true,
@@ -46,6 +46,7 @@ export default defineConfig({
           { text: '功能特性', link: '/guide/features' },
           { text: '驱动支持', link: '/guide/drivers' },
           { text: '平台适配器', link: '/guide/adapters' },
+          { text: 'PC 端适配', link: '/guide/pc-adaptation' },
           { text: '核心概念', link: '/guide/core-concepts' },
           { text: '高级用法', link: '/guide/advanced' },
         ],
@@ -72,7 +73,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'v2.9',
+        text: 'v2.18.1',
         items: [
           { text: '更新日志', link: '/changelog' },
           { text: '贡献指南', link: '/contributing' },
@@ -100,6 +101,7 @@ export default defineConfig({
           items: [
             { text: '驱动支持', link: '/guide/drivers' },
             { text: '平台适配器', link: '/guide/adapters' },
+            { text: 'PC 端适配', link: '/guide/pc-adaptation' },
           ],
         },
         {
@@ -134,6 +136,8 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: 'BluetoothPrinter', link: '/api/bluetooth-printer' },
+            { text: 'Adapters 适配器', link: '/api/adapters' },
+            { text: 'Errors 错误处理', link: '/api/errors' },
             { text: 'DeviceManager', link: '/api/device-manager' },
             { text: 'MultiPrinterManager', link: '/api/multi-printer-manager' },
             { text: 'PrintQueue', link: '/api/queue' },

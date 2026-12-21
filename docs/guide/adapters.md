@@ -540,7 +540,7 @@ try {
 }
 ```
 
-完整 PC 端交互示例见 `examples/web-pc/`。
+完整 PC 端通道选型与桥接说明见 [PC 端多通道适配指南](./pc-adaptation.md)。
 
 ---
 
