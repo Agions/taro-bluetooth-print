@@ -70,14 +70,14 @@
   <!-- Title block -->
   <g transform="translate(420, 0)" fill="#ffffff">
     <text x="0" y="200" font-family="ui-sans-serif, system-ui, sans-serif"
-          font-weight="800" font-size="76" letter-spacing="-2">taro·bluetooth·print</text>
+          font-weight="800" font-size="76" letter-spacing="-2">taro-bluetooth-print</text>
     <text x="0" y="270" font-family="ui-sans-serif, system-ui, sans-serif"
           font-weight="500" font-size="28" fill="#cbd5e1">
-      Taro 跨端蓝牙打印库
+      跨端热敏 / 标签打印库（小程序 + PC）
     </text>
     <text x="0" y="305" font-family="ui-sans-serif, system-ui, sans-serif"
           font-weight="500" font-size="22" fill="#a5b4fc">
-      七大平台 · 八种协议 · 零运行时依赖 · 1,102 测试全绿
+      Taro 多端 · Web BLE/Serial/USB · 本地代理 · TCP 9100 · 零依赖
     </text>
 
     <!-- Pill row -->

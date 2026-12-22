@@ -1,30 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  taro-bluetooth-print · favicon (32×32) — minimalist mark for browser tabs.
--->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img"
+     aria-label="taro-bluetooth-print favicon">
   <defs>
-    <linearGradient id="fv-g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%"   stop-color="#4338ca"/>
-      <stop offset="60%"  stop-color="#6366f1"/>
+    <linearGradient id="tbp-fv" x1="10%" y1="5%" x2="95%" y2="95%">
+      <stop offset="0%"   stop-color="#312e81"/>
+      <stop offset="50%"  stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="tbp-fv-r" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%"   stop-color="#3730a3"/>
       <stop offset="100%" stop-color="#0891b2"/>
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="8" fill="url(#fv-g)"/>
-  <g stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <!-- Bluetooth arcs -->
-    <path d="M 22 6 Q 27 6 27 11" stroke-width="1.8" stroke-opacity="0.85"/>
-    <path d="M 20 3 Q 30 3 30 13" stroke-width="1.8" stroke-opacity="0.45"/>
-    <circle cx="24" cy="8" r="0.9" fill="#ffffff" stroke="none"/>
-    <!-- Receipt body -->
-    <rect x="8" y="10" width="16" height="18" rx="2" fill="#ffffff" stroke="none"/>
-    <rect x="10" y="13" width="12" height="2" rx="0.8" fill="#1e293b" stroke="none"/>
-    <rect x="10" y="17" width="10" height="1.4" rx="0.6" fill="#475569" stroke="none"/>
-    <rect x="10" y="20" width="12" height="1.4" rx="0.6" fill="#475569" stroke="none"/>
-    <g fill="#0f172a" stroke="none">
-      <rect x="10" y="23" width="2.8" height="2.8"/>
-      <rect x="13.5" y="23" width="2.8" height="2.8"/>
-      <rect x="17" y="23" width="2.8" height="2.8"/>
-    </g>
-  </g>
+
+  <rect width="32" height="32" rx="8" fill="url(#tbp-fv)"/>
+  <!-- Printer base -->
+  <rect x="5" y="14" width="22" height="10" rx="3" fill="#ffffff" fill-opacity="0.25"/>
+  <circle cx="23.5" cy="17.5" r="1" fill="#67e8f9"/>
+  <!-- Top sheet holding crisp Bluetooth rune -->
+  <rect x="8.5" y="4.5" width="15" height="13" rx="2.5" fill="#ffffff"/>
+  <path d="M 13.5 8.5 L 18.5 13 L 16 15.2 L 16 6.8 L 18.5 9 L 13.5 13.5"
+        fill="none" stroke="url(#tbp-fv-r)" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Receipt tip -->
+  <path d="M 10 19 H 20 V 26.5 L 17.5 24.8 L 15 26.5 L 12.5 24.8 L 10 26.5 Z" fill="#ffffff"/>
 </svg>

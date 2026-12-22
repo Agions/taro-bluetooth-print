@@ -1,95 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  taro-bluetooth-print · primary logo
-  Concept: a thermal-printer receipt roll rising into a Bluetooth radio waveform,
-  overlaid with a clean monogram "BP". Geometric, technical, readable at any size.
--->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img"
      aria-label="taro-bluetooth-print logo">
   <defs>
-    <!-- Brand gradient: indigo → cyan → teal, evokes wireless signal + cool tech -->
-    <linearGradient id="bp-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%"   stop-color="#4338ca"/>
-      <stop offset="55%"  stop-color="#6366f1"/>
+    <linearGradient id="tbp-bg" x1="12%" y1="4%" x2="92%" y2="96%">
+      <stop offset="0%"   stop-color="#312e81"/>
+      <stop offset="48%"  stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+
+    <radialGradient id="tbp-glow" cx="28%" cy="18%" r="72%">
+      <stop offset="0%"   stop-color="#a5b4fc" stop-opacity="0.38"/>
+      <stop offset="60%"  stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="tbp-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="50%"  stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="tbp-paper" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+
+    <linearGradient id="tbp-rune" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%"   stop-color="#3730a3"/>
       <stop offset="100%" stop-color="#0891b2"/>
     </linearGradient>
 
-    <!-- Subtle inner glow used by the receipt paper -->
-    <linearGradient id="bp-paper" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%"   stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#e2e8f0"/>
-    </linearGradient>
-
-    <!-- Soft drop shadow -->
-    <filter id="bp-shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
-      <feOffset dx="0" dy="6" result="off"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="tbp-elev" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1e1b4b" flood-opacity="0.32"/>
     </filter>
   </defs>
 
-  <!-- Rounded square plate -->
-  <rect x="8" y="8" width="224" height="224" rx="48" fill="url(#bp-grad)"/>
-  <rect x="8" y="8" width="224" height="224" rx="48" fill="none"
-        stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- Squircle Brand Plate -->
+  <rect x="12" y="12" width="216" height="216" rx="52" fill="url(#tbp-bg)"/>
+  <rect x="12" y="12" width="216" height="216" rx="52" fill="url(#tbp-glow)"/>
+  <rect x="13" y="13" width="214" height="214" rx="51" fill="none" stroke="url(#tbp-rim)" stroke-width="2"/>
 
-  <!-- Bluetooth radio-wave arcs (top-right corner) -->
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.55">
-    <path d="M 168 36 Q 196 36 196 64" stroke-width="4"/>
-    <path d="M 160 24 Q 208 24 208 72" stroke-width="4" stroke-opacity="0.35"/>
-    <circle cx="178" cy="50" r="4" fill="#ffffff" stroke="none"/>
+  <!-- Subtle wireless concentric signal arcs (top-right) -->
+  <g fill="none" stroke="#a5f3fc" stroke-linecap="round">
+    <path d="M 164 46 A 30 30 0 0 1 194 76" stroke-width="5" stroke-opacity="0.55"/>
+    <path d="M 164 30 A 46 46 0 0 1 210 76" stroke-width="4" stroke-opacity="0.28"/>
   </g>
 
-  <!-- Thermal printer receipt (curved top, hole at bottom) -->
-  <g filter="url(#bp-shadow)" transform="translate(46, 56)">
-    <!-- Receipt body (white card with rounded top, slight curl) -->
-    <path d="M 4 0
-             C 4 0, 8 -6, 14 -6
-             L 134 -6
-             C 140 -6, 144 0, 144 0
-             L 144 144
-             L 4 144 Z"
-          fill="url(#bp-paper)"/>
+  <!-- Main Geometric Printer + Paper + Bluetooth Rune -->
+  <g filter="url(#tbp-elev)">
+    <!-- Back paper tray slot -->
+    <rect x="52" y="96" width="136" height="72" rx="18" fill="#1e1b4b" fill-opacity="0.45"/>
 
-    <!-- Top perforation dashes -->
-    <g fill="#94a3b8">
-      <rect x="22"  y="-1" width="6" height="4" rx="2"/>
-      <rect x="40"  y="-1" width="6" height="4" rx="2"/>
-      <rect x="58"  y="-1" width="6" height="4" rx="2"/>
-      <rect x="76"  y="-1" width="6" height="4" rx="2"/>
-      <rect x="94"  y="-1" width="6" height="4" rx="2"/>
-      <rect x="112" y="-1" width="6" height="4" rx="2"/>
-      <rect x="130" y="-1" width="6" height="4" rx="2"/>
-    </g>
+    <!-- Printer chassis -->
+    <rect x="44" y="102" width="152" height="68" rx="18" fill="#ffffff" fill-opacity="0.20"/>
+    <rect x="45" y="103" width="150" height="66" rx="17" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="2"/>
 
-    <!-- Header line (bold) -->
-    <rect x="20" y="18" width="108" height="12" rx="2" fill="#1e293b"/>
-    <!-- Body lines -->
-    <rect x="20" y="40" width="108" height="6" rx="2" fill="#475569"/>
-    <rect x="20" y="52" width="84"  height="6" rx="2" fill="#475569"/>
-    <rect x="20" y="64" width="96"  height="6" rx="2" fill="#475569"/>
-    <!-- QR-code-ish 7x7 grid (printer matrix illustration) -->
-    <g fill="#0f172a">
-      <rect x="20"  y="78"  width="10" height="10"/>
-      <rect x="34"  y="78"  width="10" height="10"/>
-      <rect x="48"  y="78"  width="10" height="10"/>
-      <rect x="74"  y="78"  width="10" height="10"/>
-      <rect x="98"  y="78"  width="10" height="10"/>
-      <rect x="20"  y="92"  width="10" height="10"/>
-      <rect x="62"  y="92"  width="10" height="10"/>
-      <rect x="98"  y="92"  width="10" height="10"/>
-      <rect x="34"  y="106" width="10" height="10"/>
-      <rect x="48"  y="106" width="10" height="10"/>
-      <rect x="74"  y="106" width="10" height="10"/>
-      <rect x="20"  y="120" width="10" height="10"/>
-      <rect x="62"  y="120" width="10" height="10"/>
-      <rect x="86"  y="120" width="10" height="10"/>
-      <rect x="110" y="120" width="10" height="10"/>
-      <rect x="34"  y="134" width="10" height="10"/>
-      <rect x="48"  y="134" width="10" height="10"/>
-      <rect x="74"  y="134" width="10" height="10"/>
-      <rect x="98"  y="134" width="10" height="10"/>
-    </g>
+    <!-- Status LED indicator -->
+    <circle cx="172" cy="126" r="5" fill="#67e8f9"/>
+
+    <!-- Output paper feed slot -->
+    <rect x="64" y="122" width="90" height="10" rx="5" fill="#1e1b4b" fill-opacity="0.55"/>
+
+    <!-- Crisp Receipt / Label sheet emerging from top (holding the Bluetooth rune) -->
+    <rect x="68" y="42" width="104" height="84" rx="12" fill="url(#tbp-paper)"/>
+
+    <!-- Iconic Bluetooth Rune centered on the sheet -->
+    <path d="M 103 70 L 135 98 L 119 112 L 119 56 L 135 70 L 103 98"
+          fill="none" stroke="url(#tbp-rune)" stroke-width="8.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Clean bottom receipt strip emerging from slot -->
+    <path d="M 74 128 H 144 V 184 L 135 177 L 126 184 L 118 177 L 109 184 L 100 177 L 91 184 L 83 177 L 74 184 Z"
+          fill="#ffffff"/>
+    <rect x="86" y="141" width="46" height="6" rx="3" fill="#4f46e5" fill-opacity="0.85"/>
+    <rect x="86" y="154" width="32" height="5" rx="2.5" fill="#94a3b8"/>
+    <rect x="86" y="165" width="40" height="5" rx="2.5" fill="#cbd5e1"/>
   </g>
 </svg>

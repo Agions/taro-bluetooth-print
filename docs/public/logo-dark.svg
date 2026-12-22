@@ -1,43 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  taro-bluetooth-print · logo (dark / inverse variant)
-  For dark backgrounds where the gradient plate would clash.
--->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img"
-     aria-label="taro-bluetooth-print logo (dark variant)">
+     aria-label="taro-bluetooth-print logo (dark)">
   <defs>
-    <linearGradient id="bp-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%"   stop-color="#a5b4fc"/>
-      <stop offset="55%"  stop-color="#c4b5fd"/>
-      <stop offset="100%" stop-color="#67e8f9"/>
+    <linearGradient id="tbp-dark-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#818cf8"/>
+      <stop offset="55%"  stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="tbp-dark-plate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="8" width="224" height="224" rx="48" fill="#0f172a"/>
-  <rect x="8" y="8" width="224" height="224" rx="48" fill="none"
-        stroke="url(#bp-grad-dark)" stroke-width="2"/>
-  <g fill="none" stroke="url(#bp-grad-dark)" stroke-linecap="round">
-    <path d="M 168 36 Q 196 36 196 64" stroke-width="4"/>
-    <path d="M 160 24 Q 208 24 208 72" stroke-width="4" stroke-opacity="0.6"/>
+
+  <rect x="12" y="12" width="216" height="216" rx="52" fill="url(#tbp-dark-plate)"/>
+  <rect x="13" y="13" width="214" height="214" rx="51" fill="none" stroke="url(#tbp-dark-accent)" stroke-opacity="0.55" stroke-width="2.5"/>
+
+  <g fill="none" stroke="url(#tbp-dark-accent)" stroke-linecap="round">
+    <path d="M 164 46 A 30 30 0 0 1 194 76" stroke-width="5" stroke-opacity="0.65"/>
+    <path d="M 164 30 A 46 46 0 0 1 210 76" stroke-width="4" stroke-opacity="0.3"/>
   </g>
-  <circle cx="178" cy="50" r="4" fill="#67e8f9"/>
-  <g transform="translate(46, 56)">
-    <path d="M 4 0 C 4 0, 8 -6, 14 -6 L 134 -6 C 140 -6, 144 0, 144 0 L 144 144 L 4 144 Z"
-          fill="#1e293b" stroke="url(#bp-grad-dark)" stroke-width="1.5"/>
-    <rect x="20" y="18" width="108" height="12" rx="2" fill="url(#bp-grad-dark)"/>
-    <rect x="20" y="40" width="108" height="6" rx="2" fill="#cbd5e1"/>
-    <rect x="20" y="52" width="84"  height="6" rx="2" fill="#cbd5e1"/>
-    <rect x="20" y="64" width="96"  height="6" rx="2" fill="#cbd5e1"/>
-    <g fill="url(#bp-grad-dark)">
-      <rect x="20" y="78" width="10" height="10"/><rect x="34" y="78" width="10" height="10"/>
-      <rect x="48" y="78" width="10" height="10"/><rect x="74" y="78" width="10" height="10"/>
-      <rect x="98" y="78" width="10" height="10"/><rect x="20" y="92" width="10" height="10"/>
-      <rect x="62" y="92" width="10" height="10"/><rect x="98" y="92" width="10" height="10"/>
-      <rect x="34" y="106" width="10" height="10"/><rect x="48" y="106" width="10" height="10"/>
-      <rect x="74" y="106" width="10" height="10"/><rect x="20" y="120" width="10" height="10"/>
-      <rect x="62" y="120" width="10" height="10"/><rect x="86" y="120" width="10" height="10"/>
-      <rect x="110" y="120" width="10" height="10"/><rect x="34" y="134" width="10" height="10"/>
-      <rect x="48" y="134" width="10" height="10"/><rect x="74" y="134" width="10" height="10"/>
-      <rect x="98" y="134" width="10" height="10"/>
-    </g>
-  </g>
+
+  <rect x="44" y="102" width="152" height="68" rx="18" fill="#1e293b" stroke="url(#tbp-dark-accent)" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="172" cy="126" r="5" fill="#22d3ee"/>
+  <rect x="64" y="122" width="90" height="10" rx="5" fill="#0f172a"/>
+
+  <rect x="68" y="42" width="104" height="84" rx="12" fill="#0f172a" stroke="url(#tbp-dark-accent)" stroke-width="2.5"/>
+  <path d="M 103 70 L 135 98 L 119 112 L 119 56 L 135 70 L 103 98"
+        fill="none" stroke="url(#tbp-dark-accent)" stroke-width="8.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M 74 128 H 144 V 184 L 135 177 L 126 184 L 118 177 L 109 184 L 100 177 L 91 184 L 83 177 L 74 184 Z"
+        fill="#1e293b" stroke="url(#tbp-dark-accent)" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="86" y="141" width="46" height="6" rx="3" fill="url(#tbp-dark-accent)"/>
+  <rect x="86" y="154" width="32" height="5" rx="2.5" fill="#64748b"/>
+  <rect x="86" y="165" width="40" height="5" rx="2.5" fill="#475569"/>
 </svg>
