@@ -73,7 +73,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'v2.18.1',
+        text: 'v2.18.2',
         items: [
           { text: '更新日志', link: '/changelog' },
           { text: '贡献指南', link: '/contributing' },

@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.18.2] - 2026-12-24
+
+### Added
+
+- **PC 端多通道适配** — 新增零依赖的 `WebSerialAdapter`、`WebUSBAdapter`、`LocalAgentAdapter`（WebSocket 桥接）与 `DesktopTcpAdapter`（Electron / Tauri 局域网 TCP 9100），完整保留 Taro 多端小程序支持。
+- **能力探测与可扩展注册中心** — 新增 `detectCapabilities()` 探测 API 与 `AdapterFactory` 运行时注册接口（`register` / `unregister` / `listRegistered` / `createByName`），并将 `ReactNativeAdapter` 纳入默认注册。
+- **可操作错误提示** — 为 `BluetoothPrintError` 新增 `recoveryHint` 与 `getRecoveryHint()` 辅助函数，并在 Vite 生产构建中开启 `keep_classnames: true`。
+
+### Fixed
+
+- **存储与跨端解耦** — 移除 `OfflineCache` 对 `@tarojs/taro` 的顶层静态导入，接入 `createUniversalStorage()`；修复 `isPlatformSupported()` 对 `PlatformType.WEB` 的误判。
+- **写入兼容性修复** — 修复 `WebBluetoothAdapter` 对 `writeValueWithResponse` / `writeValue` 的自动降级，以及 `WebBluetoothAdapter` 与 `BaseAdapter` 的 `ArrayBuffer` 安全切片。
+
+### Docs
+
+- **文档与品牌资产全面升级** — 重写 `README.md`、`docs/api/adapters.md`、`docs/api/errors.md`，新增 `docs/guide/pc-adaptation.md`，更新架构图、OG 元信息与分享封面，统一重新设计全套品牌 Logo SVG，并清理历史归档目录。
+
 ## [2.18.1] - 2026-10-27
 
 ### Fixed
