@@ -13,7 +13,12 @@ import { BluetoothPrintError, ErrorCode } from '@/errors/BaseError';
 
 /** Minimal Web Serial port shape (avoids requiring @types/w3c-web-serial). */
 export interface SerialPortLike {
-  open(options: { baudRate: number; dataBits?: number; stopBits?: number; parity?: string }): Promise<void>;
+  open(options: {
+    baudRate: number;
+    dataBits?: number;
+    stopBits?: number;
+    parity?: string;
+  }): Promise<void>;
   close(): Promise<void>;
   readonly writable: {
     getWriter(): {
@@ -93,7 +98,9 @@ export class WebSerialAdapter extends BaseAdapter {
    * Prompt the user to select a serial port (must be called from a user gesture).
    * Returns a generated deviceId that can be passed to `connect(deviceId)`.
    */
-  async requestPort(options?: WebSerialRequestOptions): Promise<{ deviceId: string; port: SerialPortLike }> {
+  async requestPort(
+    options?: WebSerialRequestOptions
+  ): Promise<{ deviceId: string; port: SerialPortLike }> {
     const serial = getNavigatorSerial();
     if (!serial) {
       throw new BluetoothPrintError(

@@ -44,11 +44,7 @@ export class AdapterFactory {
   /**
    * Register a custom or platform adapter by name.
    */
-  static register(
-    name: string,
-    create: () => IPrinterAdapter,
-    isAvailable?: () => boolean
-  ): void {
+  static register(name: string, create: () => IPrinterAdapter, isAvailable?: () => boolean): void {
     this.registry.set(name, { name, create, isAvailable });
   }
 

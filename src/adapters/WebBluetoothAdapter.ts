@@ -383,7 +383,10 @@ export class WebBluetoothAdapter extends BaseAdapter {
             writeValue?: (value: BufferSource) => Promise<void>;
           };
 
-          if (char.properties?.writeWithoutResponse && typeof char.writeValueWithoutResponse === 'function') {
+          if (
+            char.properties?.writeWithoutResponse &&
+            typeof char.writeValueWithoutResponse === 'function'
+          ) {
             await char.writeValueWithoutResponse(payload);
           } else if (typeof char.writeValueWithResponse === 'function') {
             await char.writeValueWithResponse(payload);

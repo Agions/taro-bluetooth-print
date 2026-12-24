@@ -33,7 +33,10 @@ export interface USBDeviceLike {
   selectConfiguration(configurationValue: number): Promise<void>;
   claimInterface(interfaceNumber: number): Promise<void>;
   releaseInterface(interfaceNumber: number): Promise<void>;
-  transferOut(endpointNumber: number, data: BufferSource): Promise<{ status: string; bytesWritten: number }>;
+  transferOut(
+    endpointNumber: number,
+    data: BufferSource
+  ): Promise<{ status: string; bytesWritten: number }>;
 }
 
 export interface WebUSBRequestOptions {

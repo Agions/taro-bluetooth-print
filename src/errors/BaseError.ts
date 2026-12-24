@@ -62,7 +62,8 @@ const DEFAULT_RECOVERY_HINTS: Record<ErrorCode, string> = {
   [ErrorCode.DEVICE_NOT_FOUND]:
     '未找到指定设备，请先扫描（小程序）或调用 requestDevice/requestPort（PC 浏览器）选择打印机',
   [ErrorCode.DEVICE_DISCONNECTED]: '打印机连接已断开，请重新连接后再试',
-  [ErrorCode.SERVICE_NOT_FOUND]: '未在设备上找到可用的打印服务 UUID，请确认设备是否为支持的热敏打印机',
+  [ErrorCode.SERVICE_NOT_FOUND]:
+    '未在设备上找到可用的打印服务 UUID，请确认设备是否为支持的热敏打印机',
   [ErrorCode.CHARACTERISTIC_NOT_FOUND]:
     '未找到可写入特征值或 USB OUT 端点，请检查打印机固件或切换其他通道',
   [ErrorCode.SERVICE_DISCOVERY_FAILED]: '服务发现失败，请断开重连或重启打印机后重试',
