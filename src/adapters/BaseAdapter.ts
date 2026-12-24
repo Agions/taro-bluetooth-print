@@ -247,7 +247,9 @@ export abstract class BaseAdapter implements IPrinterAdapter {
    * @param options - Options to validate
    * @returns Validated options with default values
    */
-  protected validateOptions(options?: IAdapterOptions): Required<IAdapterOptions> {
+  protected validateOptions(
+    options?: IAdapterOptions
+  ): Required<Pick<IAdapterOptions, 'chunkSize' | 'delay' | 'retries'>> {
     return {
       chunkSize: Math.max(1, Math.min(256, options?.chunkSize ?? 20)),
       delay: Math.max(10, Math.min(100, options?.delay ?? 20)),

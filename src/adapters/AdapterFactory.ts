@@ -10,7 +10,6 @@ import { AlipayAdapter } from './AlipayAdapter';
 import { BaiduAdapter } from './BaiduAdapter';
 import { ByteDanceAdapter } from './ByteDanceAdapter';
 import { QQAdapter } from './QQAdapter';
-import { ReactNativeAdapter } from './ReactNativeAdapter';
 import { WebBluetoothAdapter } from './WebBluetoothAdapter';
 import { WebSerialAdapter } from './WebSerialAdapter';
 import { WebUSBAdapter } from './WebUSBAdapter';
@@ -156,7 +155,16 @@ AdapterFactory.register(
   () => new WebBluetoothAdapter(),
   () => WebBluetoothAdapter.isSupported()
 );
-AdapterFactory.register('react-native', () => new ReactNativeAdapter());
+AdapterFactory.register(
+  'react-native',
+  () => {
+    throw new BluetoothPrintError(
+      ErrorCode.INVALID_CONFIGURATION,
+      'ReactNativeAdapter requires a bleManager instance. Instantiate new ReactNativeAdapter({ bleManager }) or register a factory via AdapterFactory.register().'
+    );
+  },
+  () => false
+);
 AdapterFactory.register(
   'web-bluetooth',
   () => new WebBluetoothAdapter(),

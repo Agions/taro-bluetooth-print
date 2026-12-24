@@ -130,16 +130,6 @@ export class StarPrinter implements IPrinterDriver, IProtocolDriver {
   }
 
   /**
-   * Helper to append generated command buffers into internal buffer queue
-   */
-  private record(buffers: Uint8Array[]): Uint8Array[] {
-    for (const b of buffers) {
-      this.commandQueue.push(b);
-    }
-    return buffers;
-  }
-
-  /**
    * Creates a new StarPrinter driver instance
    * @param options - Driver options
    */
