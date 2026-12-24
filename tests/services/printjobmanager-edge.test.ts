@@ -226,9 +226,10 @@ describe('PrintJobManager — edge cases', () => {
   describe('start() — oversized buffer chunking', () => {
     test('writes a 20 KB buffer in many 512-byte chunks', async () => {
       mockAdapter.write.mockResolvedValue(undefined);
+      printJobManager.setOptions({ chunkSize: 512 });
       const SIZE = 20 * 1024;
       const buffer = new Uint8Array(SIZE);
-      // default chunkSize is 512 → expect 40 writes.
+      // explicit chunkSize is 512 → expect 40 writes.
       await printJobManager.start(buffer);
       expect(mockAdapter.write).toHaveBeenCalledTimes(40);
       expect(printJobManager.remaining()).toBe(0);

@@ -51,10 +51,12 @@ describe('DeviceManager', () => {
     mockTaro.startBluetoothDevicesDiscovery.mockResolvedValue(undefined);
     mockTaro.stopBluetoothDevicesDiscovery.mockResolvedValue(undefined);
     mockTaro.getStorageSync.mockReturnValue(null);
+    (globalThis as Record<string, unknown>).Taro = mockTaro;
     manager = new DeviceManager();
   });
 
   afterEach(() => {
+    delete (globalThis as Record<string, unknown>).Taro;
     vi.useRealTimers();
   });
 

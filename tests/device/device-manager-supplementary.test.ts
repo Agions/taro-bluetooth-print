@@ -77,10 +77,12 @@ describe('DeviceManager — supplementary', () => {
     mockTaro.closeBLEConnection.mockResolvedValue(undefined);
     mockTaro.getBLEDeviceServices.mockResolvedValue({ services: [] });
     mockTaro.getBLEDeviceCharacteristics.mockResolvedValue({ characteristics: [] });
+    (globalThis as Record<string, unknown>).Taro = mockTaro;
     manager = new DeviceManager();
   });
 
   afterEach(() => {
+    delete (globalThis as Record<string, unknown>).Taro;
     vi.useRealTimers();
   });
 

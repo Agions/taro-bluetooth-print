@@ -29,6 +29,7 @@ describe('BluetoothPrinter Breakpoint', () => {
     };
 
     printer = new BluetoothPrinter(mockAdapter as any);
+    printer.setOptions({ chunkSize: 512 });
     await printer.connect('test-device');
   });
 

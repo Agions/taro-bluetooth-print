@@ -322,6 +322,10 @@ export class DeviceManager extends EventEmitter<DeviceManagerEvents> implements 
 
       if (this.adapter) {
         await this.adapter.connect(deviceId);
+        const device = this.discoveredDevices.get(deviceId);
+        if (device) {
+          this.savePairedDevice(device);
+        }
       } else {
         const taro = getTaroApi();
         if (!taro) {

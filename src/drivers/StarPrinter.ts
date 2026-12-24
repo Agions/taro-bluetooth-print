@@ -130,6 +130,16 @@ export class StarPrinter implements IPrinterDriver, IProtocolDriver {
   }
 
   /**
+   * Helper to append generated command buffers into internal buffer queue
+   */
+  private record(buffers: Uint8Array[]): Uint8Array[] {
+    for (const b of buffers) {
+      this.commandQueue.push(b);
+    }
+    return buffers;
+  }
+
+  /**
    * Creates a new StarPrinter driver instance
    * @param options - Driver options
    */
@@ -174,7 +184,7 @@ export class StarPrinter implements IPrinterDriver, IProtocolDriver {
     this._boldEnabled = false;
     this._alignment = 'left';
 
-    return commands;
+    return this.record(commands);
   }
 
   /**
@@ -237,7 +247,7 @@ export class StarPrinter implements IPrinterDriver, IProtocolDriver {
       commands.push(new Uint8Array([0x1b, 0x61, 0x00])); // ESC a 0 (left)
     }
 
-    return commands;
+    return this.record(commands);
   }
 
   /**
@@ -255,7 +265,7 @@ export class StarPrinter implements IPrinterDriver, IProtocolDriver {
     const safeLines = Math.max(1, Math.min(255, Math.floor(lines)));
 
     // ESC d n - Print and feed n lines
-    return [new Uint8Array([0x1b, 0x64, safeLines])];
+    return this.record([new Uint8Array([0x1b, 0x64, safeLines])]);
   }
 
   /**
@@ -281,7 +291,7 @@ export class StarPrinter implements IPrinterDriver, IProtocolDriver {
     // m=0: Full cut, 1: Partial cut, 2: Full cut (TSP100 compatible)
     commands.push(new Uint8Array([0x1d, 0x56, 0x00])); // GS V 0
 
-    return commands;
+    return this.record(commands);
   }
 
   /**
@@ -356,7 +366,7 @@ export class StarPrinter implements IPrinterDriver, IProtocolDriver {
     // Step 5: Print QR (ESC GS W 04)
     commands.push(new Uint8Array([0x1b, 0x1d, 0x57, 0x04]));
 
-    return commands;
+    return this.record(commands);
   }
 
   /**
